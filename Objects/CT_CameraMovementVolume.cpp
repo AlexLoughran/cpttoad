@@ -10,7 +10,9 @@ ACT_CameraMovementVolume::ACT_CameraMovementVolume()
 	BoxComponent = CreateDefaultSubobject<UBoxComponent>(TEXT("BoxComponent"));
 	SetRootComponent(BoxComponent);
 	BoxComponent->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Ignore);
-	BoxComponent->SetCollisionResponseToChannel(ECC_Pawn, ECollisionResponse::ECR_Overlap);
+	BoxComponent->SetCollisionProfileName(CollisionProfile.Name, false);
+	BoxComponent->CanCharacterStepUpOn = ECB_No;
+	BoxComponent->SetGenerateOverlapEvents(false);
 }
 
 

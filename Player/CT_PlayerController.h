@@ -3,6 +3,8 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "CT_PlayerState.h"
+#include "CaptainToad/Abilities/CT_AbilitySystemInterface.h"
 #include "GameFramework/PlayerController.h"
 
 #include "CT_PlayerController.generated.h"
@@ -22,16 +24,22 @@ public:
 	//Functions -----------------------------------------------------------------------------------------------///
 	ACT_PlayerController();
 
+	UFUNCTION(BlueprintCallable,  Category = "Player Controller")
+	ACT_CharacterPlayer* GetCTCharacterPlayer() const;
+
+	UFUNCTION(BlueprintCallable,  Category = "Player Controller")
+	ACT_PlayerState* GetCTPlayerState() const;
+	
 	//Properties ----------------------------------------------------------------------------------------------///
 
 protected:
 	//Functions -----------------------------------------------------------------------------------------------///
 	virtual void SetupInputComponent() override;
 	virtual void OnPossess(APawn* PossessedPawn) override;
-
+	
 	UFUNCTION()
 	void ReactToCameraFinishingSetup(ACT_PlayerCamera* PlayerCamera);
-	ACT_CharacterPlayer* GetACTCharacter();
+	
 
 	//Properties ----------------------------------------------------------------------------------------------///
 	UPROPERTY(EditAnywhere, Category="Input")

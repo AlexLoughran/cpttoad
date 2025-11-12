@@ -4,6 +4,7 @@
 #include "CT_PlayerController.h"
 #include "CT_CharacterPlayer.h"
 #include "EnhancedInputComponent.h"
+#include "CaptainToad/Abilities/CT_AbilitySystemComponent.h"
 #include "CaptainToad/GameLogic/Subsystems/CT_CameraWorldSubsystem.h"
 #include "CaptainToad/Objects/CT_PlayerCamera.h"
 
@@ -53,13 +54,20 @@ void ACT_PlayerController::ReactToCameraFinishingSetup(ACT_PlayerCamera* PlayerC
 	SetViewTargetWithBlend(PlayerCamera);
 }
 
-ACT_CharacterPlayer* ACT_PlayerController::GetACTCharacter()
+ACT_CharacterPlayer* ACT_PlayerController::GetCTCharacterPlayer() const
 {
-	if (const auto CP = Cast<ACT_CharacterPlayer>(GetPawn()))
+	if (ACT_CharacterPlayer* CP = Cast<ACT_CharacterPlayer>(GetPawn()))
 	{
 		return CP;
 	}
 	return nullptr;
 }
 
-
+ACT_PlayerState* ACT_PlayerController::GetCTPlayerState() const
+{
+	if (ACT_PlayerState* PS = GetCTCharacterPlayer()->GetCTPlayerState())
+	{
+		return PS;
+	}
+	return nullptr;
+}

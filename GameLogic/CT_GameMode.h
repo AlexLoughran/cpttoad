@@ -10,6 +10,7 @@
 DECLARE_LOG_CATEGORY_EXTERN(LogACT_Gamemode, Error, All);
 
 class ACT_CameraAnchor;
+class ACT_PlayerState;
 
 UCLASS()
 class CAPTAINTOAD_API ACT_GameMode : public AGameModeBase
@@ -18,14 +19,7 @@ class CAPTAINTOAD_API ACT_GameMode : public AGameModeBase
 
 public:
 	//Functions --------------------------------------------------------------------------------------///
-
-
-protected:
-	//Functions -------------------------------------------------------------------------------------///
-	ACT_GameMode(const FObjectInitializer& ObjectInitializer);
-	virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
-		
-public:
+	
 	//Properties -------------------------------------------------------------------------------------///
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<ACT_CharacterPlayer> SelectedCharacterClass;
@@ -33,9 +27,15 @@ public:
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<ACT_PlayerController> SelectedControllerClass;
 
-protected:
-	//Properties -------------------------------------------------------------------------------------///
-	
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<ACT_PlayerState> SelectedPlayerStateClass;
 
+protected:
+	//Functions -------------------------------------------------------------------------------------///
+	ACT_GameMode(const FObjectInitializer& ObjectInitializer);
+	virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
+	void SetCustomizedClasses();
+
+	//Properties -------------------------------------------------------------------------------------///
 	
 };

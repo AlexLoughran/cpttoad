@@ -17,7 +17,7 @@ ACT_PlayerController* UCT_Statics::GetACTPlayerController(UObject* Object)
 {
 	if (auto PlayerCharacter = Cast<ACT_CharacterPlayer>(Object))
 	{
-		return PlayerCharacter->GetPlayerController();
+		return PlayerCharacter->GetCTPlayerController();
 	}
 
 	return nullptr;

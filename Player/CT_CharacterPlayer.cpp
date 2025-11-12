@@ -7,14 +7,21 @@
 #include "CaptainToad/Objects/CT_PlayerCamera.h"
 #include "Components/CapsuleComponent.h"
 #include "CT_PlayerController.h"
+#include "CT_PlayerState.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "CaptainToad/Abilities/CT_AbilitySystemComponent.h"
+#include "CaptainToad/Abilities/CT_AbilitySystemHelperComponent.h"
+#include "CaptainToad/Character/CT_CharacterMovementComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 
 
-ACT_CharacterPlayer::ACT_CharacterPlayer()
+ACT_CharacterPlayer::ACT_CharacterPlayer(const class FObjectInitializer& ObjectInitializer) :
+	Super(ObjectInitializer.SetDefaultSubobjectClass<UCT_CharacterMovementComponent>(ACharacter::CharacterMovementComponentName))
 {
+	AbilitySystemHelper = CreateDefaultSubobject<UCT_AbilitySystemHelperComponent>(TEXT("AbilitySystemHelper"));
+	
 	GetCapsuleComponent()->InitCapsuleSize(13.0f, 35.0f);
 
 	GetMesh()->SetRelativeLocation(FVector(0.f, 0.f, -92.f));
@@ -24,29 +31,7 @@ ACT_CharacterPlayer::ACT_CharacterPlayer()
 	bUseControllerRotationPitch = false;
 	bUseControllerRotationYaw = false;
 	bUseControllerRotationRoll = false;
-
-
-	// This won't update correctly with live coding, which sucks
-	TObjectPtr<USpringArmComponent> SpringArm = nullptr;
-	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArm"));
-	if (IsValid(SpringArm))
-	{
-		SpringArm->SetupAttachment(GetCapsuleComponent());
-		SpringArm->SetWorldRotation(FRotator(35.f,0.f,0.f));
-		SpringArm->TargetArmLength = 1050.f;
-		SpringArm->bEnableCameraLag = true;
-		SpringArm->CameraLagSpeed = 3.0f;
-		SpringArm->CameraLagMaxDistance = 10.f;
-	}
-
-	TObjectPtr<UCameraComponent> PlayerCamera = nullptr;
-	PlayerCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("PlayerCamera"));
 	
-	if (IsValid(PlayerCamera))
-	{
-		PlayerCamera->SetupAttachment(SpringArm);
-		PlayerCamera->bUsePawnControlRotation = false;
-	}
 }
 
 void ACT_CharacterPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -57,6 +42,12 @@ void ACT_CharacterPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInput
 	{
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ACT_CharacterPlayer::Move);
 		EnhancedInputComponent->BindAction(RotateAction, ETriggerEvent::Triggered, this, &ACT_CharacterPlayer::Rotate);
+		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Triggered, this, &ACT_CharacterPlayer::Interact);
+		EnhancedInputComponent->BindAction(GhostAction, ETriggerEvent::Ongoing, this, &ACT_CharacterPlayer::GhostSpellBegin);
+		EnhancedInputComponent->BindAction(GhostAction, ETriggerEvent::Completed, this, &ACT_CharacterPlayer::GhostSpellEnd);
+
+		InteractAbilityTag = FGameplayTag::RequestGameplayTag("Input.Player.Interact");
+		GhostSpellAbilityTag = FGameplayTag::RequestGameplayTag("Input.Player.GhostAction");
 	}
 }
 
@@ -64,7 +55,7 @@ void ACT_CharacterPlayer::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
 
-	if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetPlayerController()->GetLocalPlayer()))
+	if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetCTPlayerController()->GetLocalPlayer()))
 	{
 		Subsystem->AddMappingContext(IMC_Player, 0); 
 	}
@@ -74,12 +65,14 @@ void ACT_CharacterPlayer::PossessedBy(AController* NewController)
 	{
 		GetCharacterMovement()->SetIsReplicated(true);
 		GetCharacterMovement()->bOrientRotationToMovement = true;
-		GetCharacterMovement()->MaxWalkSpeed = 150.f;
+		//GetCharacterMovement()->MaxWalkSpeed = 150.f;
 		GetCharacterMovement()->RotationRate = FRotator(0.0f, 300.0f, 0.0f);
 		GetCharacterMovement()->bSnapToPlaneAtStart = true;
 	}
 
-	
+	ensure(AbilitySystemHelper->SetASCandReplication());
+	AbilitySystemHelper->AddDefaultAbilityElements();
+	ensure(InitiateAbilitySystemComponent());
 }
 
 void ACT_CharacterPlayer::Rotate(const FInputActionValue& InputActionValue)
@@ -112,12 +105,84 @@ void ACT_CharacterPlayer::Move(const FInputActionValue& InputActionValue)
 	}
 }
 
-ACT_PlayerController* ACT_CharacterPlayer::GetPlayerController()
+void ACT_CharacterPlayer::Interact(const FInputActionValue& InputActionValue)
 {
-	if (const auto PC = Cast<ACT_PlayerController>(GetController()))
+	FGameplayTagContainer AbilityTagsToActivate;
+	AbilityTagsToActivate.AddTag(InteractAbilityTag);
+	if (UCT_AbilitySystemComponent* ASC = GetCTAbilitySystemComponent())
+	{
+		ASC->TryActivateAbilitiesByTag(AbilityTagsToActivate, true);
+	}
+}
+
+void ACT_CharacterPlayer::GhostSpellBegin(const FInputActionValue& InputActionValue)
+{
+	FGameplayTagContainer AbilityTagsToActivate;
+	AbilityTagsToActivate.AddTag(GhostSpellAbilityTag);
+	if (UCT_AbilitySystemComponent* ASC = GetCTAbilitySystemComponent())
+	{
+		ASC->TryActivateAbilitiesByTag(AbilityTagsToActivate, true);
+	}
+}
+
+void ACT_CharacterPlayer::GhostSpellEnd(const FInputActionValue& InputActionValue)
+{
+	FGameplayTagContainer AbilityTagsToActivate;
+	AbilityTagsToActivate.AddTag(GhostSpellAbilityTag);
+	if (UCT_AbilitySystemComponent* ASC = GetCTAbilitySystemComponent())
+	{
+		ASC->CancelAbilities(&AbilityTagsToActivate);
+	}
+}
+
+ACT_PlayerController* ACT_CharacterPlayer::GetCTPlayerController() const
+{
+	if (ACT_PlayerController* PC = Cast<ACT_PlayerController>(GetController()))
 	{
 		return PC;
 	}
-
 	return nullptr;
 }
+
+ACT_PlayerState* ACT_CharacterPlayer::GetCTPlayerState() const
+{
+	if (ACT_PlayerState* PS = GetPlayerState<ACT_PlayerState>())
+	{
+		return PS;
+	}
+	return nullptr;
+}
+
+UCT_AbilitySystemComponent* ACT_CharacterPlayer::GetCTAbilitySystemComponent() const
+{
+	if (ACT_PlayerState* PS = GetPlayerState<ACT_PlayerState>())
+	{
+		return PS->GetCTAbilitySystemComponent();
+	}
+	return nullptr;
+}
+
+void ACT_CharacterPlayer::OnRep_PlayerState()
+{
+	Super::OnRep_PlayerState();
+
+}
+
+bool ACT_CharacterPlayer::InitiateAbilitySystemComponent()
+{
+	if (ACT_PlayerState* PS = GetCTPlayerState())
+	{
+		if (UCT_AbilitySystemComponent* ASC = GetCTAbilitySystemComponent())
+		{
+			ASC->InitAbilityActorInfo(PS,this);
+
+			if (UCT_CharacterMovementComponent* CMC = Cast<UCT_CharacterMovementComponent>(GetMovementComponent()))
+			{
+				CMC->InitializeMovementValuesFromAttributeSet(ASC);
+				return true;
+			}
+		}
+	}
+	return false;
+}
+

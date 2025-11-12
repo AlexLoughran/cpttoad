@@ -21,5 +21,7 @@ public:
 	// Properties ---------------------------------------------------------------------------------------------///
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TObjectPtr<UBoxComponent> BoxComponent;
-	
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta=(AllowPrivateAccess="true"))
+	FCollisionProfileName CollisionProfile;
 };
