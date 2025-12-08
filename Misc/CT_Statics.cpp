@@ -25,7 +25,7 @@ ACT_PlayerController* UCT_Statics::GetACTPlayerController(UObject* Object)
 
 
 FVector UCT_Statics::MapWorldLocationBetweenVolumes(const FVector& ActorLocation,
-	ACT_CameraMovementVolume* ActorVolume, ACT_CameraMovementVolume* SecondVolume)
+	ACT_VolumeBase* ActorVolume, ACT_VolumeBase* SecondVolume)
 {
 	if (SecondVolume && ActorVolume)
 	{

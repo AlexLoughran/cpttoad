@@ -45,6 +45,8 @@ void ACT_CharacterPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInput
 		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Triggered, this, &ACT_CharacterPlayer::Interact);
 		EnhancedInputComponent->BindAction(GhostAction, ETriggerEvent::Ongoing, this, &ACT_CharacterPlayer::GhostSpellBegin);
 		EnhancedInputComponent->BindAction(GhostAction, ETriggerEvent::Completed, this, &ACT_CharacterPlayer::GhostSpellEnd);
+		EnhancedInputComponent->BindAction(TriggerCloseInteractablesAction, ETriggerEvent::Triggered, this, &ACT_CharacterPlayer::OpenDoor);
+		
 
 		InteractAbilityTag = FGameplayTag::RequestGameplayTag("Input.Player.Interact");
 		GhostSpellAbilityTag = FGameplayTag::RequestGameplayTag("Input.Player.GhostAction");
@@ -132,6 +134,16 @@ void ACT_CharacterPlayer::GhostSpellEnd(const FInputActionValue& InputActionValu
 	if (UCT_AbilitySystemComponent* ASC = GetCTAbilitySystemComponent())
 	{
 		ASC->CancelAbilities(&AbilityTagsToActivate);
+	}
+}
+
+void ACT_CharacterPlayer::OpenDoor(const FInputActionValue& InputActionValue)
+{
+	FGameplayTagContainer AbilityTagsToActivate;
+	AbilityTagsToActivate.AddTag(TriggerCloseInteractablesAbilityTag);
+	if (UCT_AbilitySystemComponent* ASC = GetCTAbilitySystemComponent())
+	{
+		ASC->TryActivateAbilitiesByTag(AbilityTagsToActivate, true);
 	}
 }
 

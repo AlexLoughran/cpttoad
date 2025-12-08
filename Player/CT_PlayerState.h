@@ -4,6 +4,7 @@
 
 #include "CaptainToad/Abilities/CT_AbilitySystemInterface.h"
 #include "CoreMinimal.h"
+#include "GameplayTagContainer.h"
 #include "GameFramework/PlayerState.h"
 
 #include "CT_PlayerState.generated.h"
@@ -27,4 +28,7 @@ public:
 	// Properties: ------------------------------------------------------------------------------------------///
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	UCT_AbilitySystemComponent* AbilitySystemComponent;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	FGameplayTag PlayerTag = FGameplayTag::RequestGameplayTag("Player.Type.Ghost");
 };

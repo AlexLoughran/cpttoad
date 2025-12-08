@@ -107,7 +107,7 @@ void UCT_CameraWorldSubsystem::ReceiveOverlapNoticeFromAnchorTriggerVolume(UPrim
 	bool bFromSweep, const FHitResult& SweepResult)
 {
 
-	ACT_CameraMovementVolume* OverlappedVolume = Cast<ACT_CameraMovementVolume>(OverlappedComponent->GetOwner());
+	ACT_VolumeBase* OverlappedVolume = Cast<ACT_VolumeBase>(OverlappedComponent->GetOwner());
 	ACT_CharacterPlayer* TargetPlayerCharacter = Cast<ACT_CharacterPlayer>(OtherActor);
 
 	

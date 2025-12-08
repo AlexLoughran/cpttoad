@@ -11,5 +11,12 @@ UCLASS()
 class CAPTAINTOAD_API ACT_NPCController : public AAIController
 {
 	GENERATED_BODY()
+
+public:
+	// Functions -------------------------------------------------------------------------------------------///
+	ACT_NPCController(const FObjectInitializer& ObjectInitializer);
+	virtual void OnPossess(APawn* InPawn) override;
+	virtual void UpdateControlRotation(float DeltaTime, bool bUpdatePawn) override;
+
 	
 };

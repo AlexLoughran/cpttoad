@@ -4,7 +4,6 @@
 #include "CT_PlayerController.h"
 #include "CT_CharacterPlayer.h"
 #include "EnhancedInputComponent.h"
-#include "CaptainToad/Abilities/CT_AbilitySystemComponent.h"
 #include "CaptainToad/GameLogic/Subsystems/CT_CameraWorldSubsystem.h"
 #include "CaptainToad/Objects/CT_PlayerCamera.h"
 

@@ -44,13 +44,13 @@ public:
 	TObjectPtr<UCT_PlayerCameraDataAsset> PlayerCameraDataAsset;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Anchor Settings", meta=(ToolTip="Volume that defines where the player is expected to move when using this camera - Single Volume can be used for multiple anchors"))
-	TObjectPtr<ACT_CameraMovementVolume> PlayerMovementVolume;
+	TObjectPtr<ACT_VolumeBase> PlayerMovementVolume;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Anchor Settings", meta=(ToolTip="Volume that defines the area of the map where the camera can move - Should be unique for each anchor"))
-	TObjectPtr<ACT_CameraMovementVolume> CameraMovementVolume;
+	TObjectPtr<ACT_VolumeBase> CameraMovementVolume;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Anchor Settings", meta=(ToolTip="Volume that triggers the switch to this Camera"))
-	TObjectPtr<ACT_CameraMovementVolume> TriggerSwitchVolume;
+	TObjectPtr<ACT_VolumeBase> TriggerSwitchVolume;
 	
 	UPROPERTY(BlueprintReadOnly)
 	bool bPlayerCameraInfoIsValid = false;

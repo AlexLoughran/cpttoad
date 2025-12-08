@@ -8,6 +8,8 @@
 #include "CT_CharacterNPC.generated.h"
 
 class UCT_AbilitySystemHelperComponent;
+class UCT_NPCStateTreeComponent;
+class UCT_SpawningDataAsset;
 
 UCLASS()
 class CAPTAINTOAD_API ACT_CharacterNPC : public ACT_Character, public ICT_AbilitySystemInterface
@@ -21,7 +23,8 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "NPC")
 	ACT_NPCController* GetNPCController();
-	
+	TObjectPtr<UCT_NPCStateTreeComponent> GetNPCStateTreeComponent();
+
 	//// Implement the AbilitySystemInterface
 	UFUNCTION(BlueprintCallable, Category = "NPC")
 	virtual class UCT_AbilitySystemComponent* GetCTAbilitySystemComponent() const override;
@@ -31,11 +34,16 @@ public:
 	// Properties -------------------------------------------------------------------------------------------///
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AbilitySystem")
 	TObjectPtr<UCT_AbilitySystemHelperComponent> AbilitySystemHelper;
-	
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "StateTree")
+	TObjectPtr<UCT_NPCStateTreeComponent> StateTreeComponent;
+
+	UPROPERTY()
+	TObjectPtr<UCT_SpawningDataAsset> SpawningDataAsset;
 protected:
 	// Functions -------------------------------------------------------------------------------------------///
 	
 	// Properties -------------------------------------------------------------------------------------------///
-
+	
 	
 };

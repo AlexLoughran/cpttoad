@@ -22,6 +22,6 @@ public:
 	static ACT_PlayerController* GetACTPlayerController(UObject* Object);
 
 	UFUNCTION(BlueprintCallable, Category = "UCT_Statics")
-	static FVector MapWorldLocationBetweenVolumes(const FVector& ActorLocation, ACT_CameraMovementVolume* ActorVolume, ACT_CameraMovementVolume* SecondVolume);
+	static FVector MapWorldLocationBetweenVolumes(const FVector& ActorLocation, ACT_VolumeBase* ActorVolume, ACT_VolumeBase* SecondVolume);
 	
 };

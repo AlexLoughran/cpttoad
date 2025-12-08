@@ -4,24 +4,19 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Volumes/CT_VolumeBase.h"
+
 #include "CT_CameraMovementVolume.generated.h"
 
-class UBoxComponent;
-
 UCLASS()
-class CAPTAINTOAD_API ACT_CameraMovementVolume : public AActor
+class CAPTAINTOAD_API ACT_CameraMovementVolume : public ACT_VolumeBase
 {
 	GENERATED_BODY()
 	
-public:	
-
+public:
 	// Functions ----------------------------------------------------------------------------------------------///
-	ACT_CameraMovementVolume();
-	
-	// Properties ---------------------------------------------------------------------------------------------///
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TObjectPtr<UBoxComponent> BoxComponent;
+	ACT_CameraMovementVolume(const FObjectInitializer& ObjectInitializer);
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta=(AllowPrivateAccess="true"))
-	FCollisionProfileName CollisionProfile;
+	// Properties ---------------------------------------------------------------------------------------------///
+	
 };

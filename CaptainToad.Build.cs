@@ -8,7 +8,7 @@ public class CaptainToad : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 	
-		PublicDependencyModuleNames.AddRange(new string[] {"AIModule","GameplayAbilities", "GameplayTags", "GameplayTasks", "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "StateTreeModule"});
+		PublicDependencyModuleNames.AddRange(new string[] {"NavigationSystem","AIModule","UnrealEd","GameplayAbilities", "GameplayStateTreeModule", "GameplayTags", "GameplayTasks", "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "StateTreeModule"});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });
 

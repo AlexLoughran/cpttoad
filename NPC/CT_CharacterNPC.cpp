@@ -6,31 +6,39 @@
 
 #include "CaptainToad/Abilities/CT_AbilitySystemComponent.h"
 #include "CaptainToad/Abilities/CT_AbilitySystemHelperComponent.h"
+#include "CaptainToad/Character/CT_CharacterMovementComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "CT_NPCController.h"
+#include "StateTree/CT_NPCStateTreeComponent.h"
 
-ACT_CharacterNPC::ACT_CharacterNPC(const FObjectInitializer& ObjectInitializer)
+ACT_CharacterNPC::ACT_CharacterNPC(const FObjectInitializer& ObjectInitializer):
+	Super(ObjectInitializer.SetDefaultSubobjectClass<UCT_CharacterMovementComponent>(ACharacter::CharacterMovementComponentName))
 {
-	AbilitySystemComponent = CreateDefaultSubobject<UCT_AbilitySystemComponent>("AbilitySystemComponent");
-	AbilitySystemHelper = CreateDefaultSubobject<UCT_AbilitySystemHelperComponent>(FName("AbilitySystemHelperComponent"));
+	AbilitySystemComponent = CreateDefaultSubobject<UCT_AbilitySystemComponent>(TEXT("AbilitySystemComponent"));
+	AbilitySystemHelper = CreateDefaultSubobject<UCT_AbilitySystemHelperComponent>(TEXT("AbilitySystemHelperComponent"));
+	StateTreeComponent = CreateDefaultSubobject<UCT_NPCStateTreeComponent>(TEXT("StateTreeComponent"));
+
+	GetCapsuleComponent()->InitCapsuleSize(13.0f, 35.0f);
+
+	GetMesh()->SetRelativeLocation(FVector(0.f, 0.f, -92.f));
+	GetMesh()->SetRelativeRotation(FRotator(0.f, -90.f, 0.f));
 }
 
 void ACT_CharacterNPC::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
+	
+	ensure(InitiateAbilitySystemComponent());
 
-	if (!InitiateAbilitySystemComponent())
+	if (ACT_NPCController* NPCController = GetNPCController())
 	{
-		return;
+		// Trigger getting the perception data from the attribute set
 	}
-}
 
-UCT_AbilitySystemComponent* ACT_CharacterNPC::GetCTAbilitySystemComponent() const
-{
-	if (IsValid(AbilitySystemComponent))
+	if (IsValid(StateTreeComponent))
 	{
-		return AbilitySystemComponent;
+		StateTreeComponent->StartLogic();
 	}
-	return nullptr;
 }
 
 bool ACT_CharacterNPC::InitiateAbilitySystemComponent()
@@ -43,11 +51,31 @@ bool ACT_CharacterNPC::InitiateAbilitySystemComponent()
 	return false;
 }
 
+UCT_AbilitySystemComponent* ACT_CharacterNPC::GetCTAbilitySystemComponent() const
+{
+	if (IsValid(AbilitySystemComponent))
+	{
+		return AbilitySystemComponent;
+	}
+	return nullptr;
+}
+
+
+
 ACT_NPCController* ACT_CharacterNPC::GetNPCController()
 {
 	if (ACT_NPCController* NPCController = Cast<ACT_NPCController>(GetController()))
 	{
 		return NPCController;
+	}
+	return nullptr;
+}
+
+TObjectPtr<UCT_NPCStateTreeComponent> ACT_CharacterNPC::GetNPCStateTreeComponent()
+{
+	if (IsValid(StateTreeComponent))
+	{
+		return StateTreeComponent;
 	}
 	return nullptr;
 }

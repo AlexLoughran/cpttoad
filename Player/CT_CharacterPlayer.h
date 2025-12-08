@@ -9,7 +9,7 @@
 
 #include "CT_CharacterPlayer.generated.h"
 
-
+class AInteractableBase;
 class ACT_PlayerCamera;
 class ACT_PlayerController;
 class UCameraComponent;
@@ -38,6 +38,7 @@ public:
 	void Interact(const FInputActionValue& InputActionValue);
 	void GhostSpellBegin(const FInputActionValue& InputActionValue);
 	void GhostSpellEnd(const FInputActionValue& InputActionValue);
+	void OpenDoor(const FInputActionValue& InputActionValue);
 
 	UFUNCTION(BlueprintCallable, Category = "CharacterPlayer")
 	ACT_PlayerController* GetCTPlayerController() const;
@@ -69,8 +70,11 @@ public:
 	TObjectPtr<UInputAction> InteractAction;
 
 	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly)
-	TObjectPtr<UInputAction> GhostAction;
+	TObjectPtr<UInputAction> TriggerCloseInteractablesAction;
 	
+	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly)
+	TObjectPtr<UInputAction> GhostAction;
+
 	UPROPERTY(BlueprintReadOnly)
 	ACT_PlayerCamera* PlayerCameraActor;
 
@@ -79,7 +83,11 @@ public:
 
 	UPROPERTY(BlueprintReadOnly)
 	FGameplayTag GhostSpellAbilityTag;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	FGameplayTag TriggerCloseInteractablesAbilityTag;
 
+	UPROPERTY(BlueprintReadOnly)
+	TArray<AInteractableBase*> Interactables;
 protected:
 
 	// Functions ------------------------------------------------------------------------------------------------------------------

@@ -3,16 +3,9 @@
 
 #include "CT_CameraMovementVolume.h"
 
-#include "Components/BoxComponent.h"
-
-ACT_CameraMovementVolume::ACT_CameraMovementVolume()
+ACT_CameraMovementVolume::ACT_CameraMovementVolume(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer)
 {
-	BoxComponent = CreateDefaultSubobject<UBoxComponent>(TEXT("BoxComponent"));
-	SetRootComponent(BoxComponent);
-	BoxComponent->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Ignore);
-	BoxComponent->SetCollisionProfileName(CollisionProfile.Name, false);
-	BoxComponent->CanCharacterStepUpOn = ECB_No;
-	BoxComponent->SetGenerateOverlapEvents(false);
+	
 }
 
 

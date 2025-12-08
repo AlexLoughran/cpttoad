@@ -1,0 +1,41 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "InteractableBase.h"
+#include "PassiveAutomaticInteractable.generated.h"
+
+UCLASS()
+class CAPTAINTOAD_API APassiveAutomaticInteractable : public AInteractableBase
+{
+	GENERATED_BODY()
+
+public:
+	APassiveAutomaticInteractable();
+
+	// Passive items usually disappear once interacted with
+	virtual void Interact(AActor* InteractingActor) override;
+
+protected:
+	
+	
+	// Optional: Blueprint event before destruction
+	UFUNCTION(BlueprintImplementableEvent, Category="Interactable")
+	void OnConsumed(AActor* InteractingActor);
+
+	// C++ overlap handlers
+	
+	virtual void HandleOverlapBegin(
+		UPrimitiveComponent* OverlappedComp,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		int32 OtherBodyIndex,
+		bool bFromSweep,
+		const FHitResult& SweepResult) override;
+
+	
+	virtual void HandleOverlapEnd(
+		UPrimitiveComponent* OverlappedComp,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		int32 OtherBodyIndex) override;
+};
