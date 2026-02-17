@@ -11,6 +11,7 @@ DECLARE_LOG_CATEGORY_EXTERN(LogACT_Gamemode, Error, All);
 
 class ACT_CameraAnchor;
 class ACT_PlayerState;
+class UCT_NPCPerceptionBalancing;
 
 UCLASS()
 class CAPTAINTOAD_API ACT_GameMode : public AGameModeBase
@@ -30,6 +31,11 @@ public:
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<ACT_PlayerState> SelectedPlayerStateClass;
 
+	UPROPERTY(EditAnywhere)
+	TObjectPtr<UCT_NPCPerceptionBalancing> NPCPerceptionBalancingRuleset;
+
+	// Called for each player during seamless travel
+	virtual void HandleSeamlessTravelPlayer(AController*& C) override;
 protected:
 	//Functions -------------------------------------------------------------------------------------///
 	ACT_GameMode(const FObjectInitializer& ObjectInitializer);

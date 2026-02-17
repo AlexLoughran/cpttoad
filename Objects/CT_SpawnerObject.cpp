@@ -6,6 +6,7 @@
 #include "Algo/RandomShuffle.h"
 #include "CaptainToad/Data/CT_SpawningDataAsset.h"
 #include "CaptainToad/GameLogic/Subsystems/CT_SpawningWorldSubsystem.h"
+#include "CaptainToad/Misc/CT_Statics.h"
 #include "CaptainToad/NPC/CT_CharacterNPC.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -272,7 +273,7 @@ bool ACT_SpawnerObject::CalculateSpawnSpotsFromActorArray(FCTSpawningGroup& Spaw
 bool ACT_SpawnerObject::CalculateSpawnSpotsFromVolume(FCTSpawningGroup& SpawningGroup, ACT_AreaVolume* Volume)
 {
 	// Setting the floor about 10% of Z-Extent above the bottom edge of the volume, in case the volume is 'buried' into the terrain a bit
-	float VolumeFloorActual = (Volume->GetActorLocation().Z - Volume->BoxComponent->GetUnscaledBoxExtent().Z) + (Volume->BoxComponent->GetUnscaledBoxExtent().Z * 0.2f);
+	float VolumeFloorActual = UCT_Statics::CalculateVolumeBottomEdge(Volume, 0.2f);
 
 	// These Edges are Relative or Local Values
 	float BottomEdgeY = -1.0 * Volume->BoxComponent->GetUnscaledBoxExtent().Y;

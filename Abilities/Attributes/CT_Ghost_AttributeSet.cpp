@@ -19,6 +19,11 @@ void UCT_Ghost_AttributeSet::PreAttributeChange(const FGameplayAttribute& Attrib
 	{
 	 	NewValue = (FMath::Clamp<float>(NewValue,0,GetGhostManaMax()));
 	}
+
+	if (Attribute == GetGhostHealthAttribute())
+	{
+		NewValue = (FMath::Clamp<float>(NewValue,0,GetGhostHealthMax()));
+	}
 }
 
 void UCT_Ghost_AttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)
@@ -32,14 +37,13 @@ void UCT_Ghost_AttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty
 
 	DOREPLIFETIME_CONDITION_NOTIFY(UCT_Ghost_AttributeSet, GhostMana, COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UCT_Ghost_AttributeSet, GhostManaMax, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UCT_Ghost_AttributeSet, GhostHealth, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UCT_Ghost_AttributeSet, GhostHealthMax, COND_None, REPNOTIFY_Always);
 }
 
 void UCT_Ghost_AttributeSet::OnRep_GhostMana(const FGameplayAttributeData& OldGhostMana)
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UCT_Ghost_AttributeSet, GhostMana, OldGhostMana);
-
-	FString TestMsg = FString::Printf(TEXT("Something Happened"));
-	GEngine->AddOnScreenDebugMessage(INDEX_NONE, 60.0f, FColor::Red, TestMsg);
 }
 
 void UCT_Ghost_AttributeSet::OnRep_GhostManaMax(const FGameplayAttributeData& OldGhostManaMax)
@@ -47,3 +51,12 @@ void UCT_Ghost_AttributeSet::OnRep_GhostManaMax(const FGameplayAttributeData& Ol
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UCT_Ghost_AttributeSet, GhostManaMax, OldGhostManaMax);
 }
 
+void UCT_Ghost_AttributeSet::OnRep_GhostHealth(const FGameplayAttributeData& OldGhostHealth)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UCT_Ghost_AttributeSet, GhostHealth, OldGhostHealth);
+}
+
+void UCT_Ghost_AttributeSet::OnRep_GhostHealthMax(const FGameplayAttributeData& OldGhostHealthMax)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UCT_Ghost_AttributeSet, GhostHealthMax, OldGhostHealthMax);
+}

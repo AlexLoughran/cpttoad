@@ -36,7 +36,9 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawn Data", meta = (EditCondition = "TypeToSpawn == ECT_TypeToSpawn::NPC", EditConditionHides))
 	TObjectPtr<UStateTree> StateTree;
-	
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawn Data", meta = (EditCondition = "TypeToSpawn == ECT_TypeToSpawn::NPC", EditConditionHides))
+	bool bNPCShouldPatrol;
 	
 	
 };

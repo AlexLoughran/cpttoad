@@ -35,10 +35,12 @@ void UCT_Health_AttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimePropert
 	DOREPLIFETIME_CONDITION_NOTIFY(UCT_Health_AttributeSet, HealthMax, COND_None, REPNOTIFY_Always);
 }
 
-void UCT_Health_AttributeSet::OnRep_Health(const FGameplayAttributeData& OldGravityModifier)
+void UCT_Health_AttributeSet::OnRep_Health(const FGameplayAttributeData& OldHealth)
 {
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UCT_Health_AttributeSet, Health, OldHealth);
 }
 
-void UCT_Health_AttributeSet::OnRep_HealthMax(const FGameplayAttributeData& OldMoveSpeedMax)
+void UCT_Health_AttributeSet::OnRep_HealthMax(const FGameplayAttributeData& OldHealthMax)
 {
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UCT_Health_AttributeSet, HealthMax, OldHealthMax);
 }

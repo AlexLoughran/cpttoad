@@ -11,8 +11,10 @@ class UAbilitySystemComponent;
 class UGameplayEffectTypes;
 struct FOnAttributeChangeData;
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnManaChangeSignature, float, NewValue, float, OldValue);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnGhostManaChangeSignature, float, NewValue, float, OldValue);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnGhostHealthChangeSignature, float, NewValue, float, OldValue);
 
+// AC that holds the delegates for when Ghost Attributes change
 UCLASS(Blueprintable)
 class CAPTAINTOAD_API UCT_AbilityGhostComponent : public UActorComponent
 {
@@ -20,11 +22,15 @@ class CAPTAINTOAD_API UCT_AbilityGhostComponent : public UActorComponent
 
 public:	
 	UPROPERTY(BlueprintAssignable, Category = Attribute)
-	FOnManaChangeSignature OnManaChange;
+	FOnGhostManaChangeSignature OnGhostManaChange;
+	
+	UPROPERTY(BlueprintAssignable, Category = Attribute)
+	FOnGhostHealthChangeSignature OnGhostHealthChange;
 	
 protected:
 	virtual void BeginPlay() override;
 	void GhostManaDelegate(const FOnAttributeChangeData& Data);
+	void GhostHealthDelegate(const FOnAttributeChangeData& Data);
 
 	bool bBoundDelegate = false;
 	

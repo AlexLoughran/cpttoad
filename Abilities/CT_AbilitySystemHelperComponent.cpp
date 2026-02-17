@@ -91,3 +91,20 @@ bool UCT_AbilitySystemHelperComponent::SetASCandReplication()
 	}
 	return false;
 }
+
+UCT_AbilitySystemComponent* UCT_AbilitySystemHelperComponent::GetCTAbilitySystemComponent()
+{
+	if (AActor* ActorOwner = GetOwner())
+	{
+		if (ACT_CharacterPlayer* Player = Cast<ACT_CharacterPlayer>(ActorOwner))
+		{
+			return Player->GetCTAbilitySystemComponent();
+		}
+		if (ACT_CharacterNPC* NPC = Cast<ACT_CharacterNPC>(ActorOwner))
+		{
+			return NPC->GetCTAbilitySystemComponent();
+		}
+	}
+
+	return nullptr;
+}

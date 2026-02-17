@@ -24,6 +24,14 @@ public:
 	FGameplayAttributeData GhostManaMax;
 	ATTRIBUTE_ACCESSORS(UCT_Ghost_AttributeSet, GhostManaMax)
 
+	UPROPERTY(BlueprintReadOnly, Category = "Ghost", ReplicatedUsing = OnRep_GhostHealth)
+	FGameplayAttributeData GhostHealth;
+	ATTRIBUTE_ACCESSORS(UCT_Ghost_AttributeSet, GhostHealth)
+
+	UPROPERTY(BlueprintReadOnly, Category = "Ghost", ReplicatedUsing = OnRep_GhostHealthMax)
+	FGameplayAttributeData GhostHealthMax;
+	ATTRIBUTE_ACCESSORS(UCT_Ghost_AttributeSet, GhostHealthMax)
+
 
 
 public:
@@ -41,4 +49,10 @@ protected:
 
 	UFUNCTION()
 	void OnRep_GhostManaMax(const FGameplayAttributeData& OldValue);
+
+	UFUNCTION()
+	void OnRep_GhostHealth(const FGameplayAttributeData& OldValue);
+
+	UFUNCTION()
+	void OnRep_GhostHealthMax(const FGameplayAttributeData& OldValue);
 };

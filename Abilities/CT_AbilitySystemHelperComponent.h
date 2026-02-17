@@ -51,6 +51,9 @@ public:
 	void AddDefaultAbilityElements();
 	bool SetASCandReplication();
 
+	UFUNCTION(BlueprintCallable)
+	UCT_AbilitySystemComponent* GetCTAbilitySystemComponent();
+
 	// Properties ----------------------------------------------------------------------------------------------///
 	TObjectPtr<UCT_AbilitySystemComponent> AbilitySystemComponent;
 

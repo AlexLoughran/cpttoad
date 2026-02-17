@@ -20,6 +20,7 @@ ACT_GameMode::ACT_GameMode(const FObjectInitializer& ObjectInitializer)
 	bNetLoadOnClient = false;
 	bPauseable = true;
 	bStartPlayersAsSpectators = false;
+	bUseSeamlessTravel = true;
 	
 	// Customized Classes include:
 	// PlayerController
@@ -75,5 +76,11 @@ void ACT_GameMode::SetCustomizedClasses()
 	{
 		PlayerStateClass = ACT_PlayerState::StaticClass();
 	}
+}
+void ACT_GameMode::HandleSeamlessTravelPlayer(AController*& C)
+{
+	Super::HandleSeamlessTravelPlayer(C);
+	// RestartPlayerAtPlayerStart(C,FindPlayerStart(C));
+	// RestartPlayer(C);
 }
 

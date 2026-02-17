@@ -6,6 +6,7 @@
 #include "CaptainToad/Data/CT_SpawningDataAsset.h"
 #include "CaptainToad/NPC/CT_CharacterNPC.h"
 #include "CaptainToad/NPC/CT_NPCController.h"
+#include "CaptainToad/NPC/NPCComponents/CT_PatrolComponent.h"
 #include "CaptainToad/NPC/StateTree/CT_NPCStateTreeComponent.h"
 #include "CaptainToad/Objects/CT_SpawnedObjectAnchorComponent.h"
 #include "CaptainToad/Objects/CT_SpawnerObject.h"
@@ -19,8 +20,6 @@ void UCT_SpawningWorldSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	Super::OnWorldBeginPlay(InWorld);
 
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(),ACT_SpawnerObject::StaticClass(),SpawnerObjectArray);
-
-
 }
 
 void UCT_SpawningWorldSubsystem::NotifySubsystemThatSpawnerIsFinishedSettingUp()
@@ -123,8 +122,8 @@ void UCT_SpawningWorldSubsystem::SpawnEntityNPC(UCT_SpawningGroupWrapper* Spawni
 				continue;
 			}
 
-			// @CT TODO:
-			// Setup the Perception Component here, once we have one
+			// Note:
+			// We don't set up the Perception Component in this class. That data is handled via the Gameplay Attributes
 			
 			if (UCT_NPCStateTreeComponent* StateTreeComponent = Character->GetNPCStateTreeComponent())
 			{
@@ -137,8 +136,15 @@ void UCT_SpawningWorldSubsystem::SpawnEntityNPC(UCT_SpawningGroupWrapper* Spawni
 				Character->Destroy();
 				continue;
 			}
+
+			
 			
 			Character->FinishSpawning(AdjustedSpawnTransform);
+			if (UCT_PatrolComponent* PatrolComponent = Cast<UCT_PatrolComponent>(Character->GetComponentByClass<UCT_PatrolComponent>()))
+			{
+				PatrolComponent->bNPCShouldPatrol = SpawnData->bNPCShouldPatrol;
+			}
+			
 			Controller->Possess(Character);
 			Character->SpawningDataAsset = SpawnData;
 		}

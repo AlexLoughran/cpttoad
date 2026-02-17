@@ -7,9 +7,12 @@
 #include "CaptainToad/Character/CT_Character.h"
 #include "CT_CharacterNPC.generated.h"
 
+class UCT_NPCPerceptionComponent;
 class UCT_AbilitySystemHelperComponent;
 class UCT_NPCStateTreeComponent;
 class UCT_SpawningDataAsset;
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnNPCSetupComplete);
 
 UCLASS()
 class CAPTAINTOAD_API ACT_CharacterNPC : public ACT_Character, public ICT_AbilitySystemInterface
@@ -23,7 +26,12 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "NPC")
 	ACT_NPCController* GetNPCController();
-	TObjectPtr<UCT_NPCStateTreeComponent> GetNPCStateTreeComponent();
+
+	UFUNCTION(BlueprintCallable, Category = "NPC")
+	UCT_NPCStateTreeComponent* GetNPCStateTreeComponent();
+
+	UFUNCTION(BlueprintCallable, Category = "NPC")
+	UCT_NPCPerceptionComponent* GetNPCPerceptionComponent();
 
 	//// Implement the AbilitySystemInterface
 	UFUNCTION(BlueprintCallable, Category = "NPC")
@@ -38,6 +46,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "StateTree")
 	TObjectPtr<UCT_NPCStateTreeComponent> StateTreeComponent;
 
+	UPROPERTY(BlueprintAssignable)
+	FOnNPCSetupComplete OnNPCSetupComplete;
+	
 	UPROPERTY()
 	TObjectPtr<UCT_SpawningDataAsset> SpawningDataAsset;
 protected:

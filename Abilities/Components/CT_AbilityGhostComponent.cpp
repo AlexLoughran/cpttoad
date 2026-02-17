@@ -19,11 +19,11 @@ void UCT_AbilityGhostComponent::BeginPlay()
 	if (IsValid(ASC))
 	{
 		const UCT_Ghost_AttributeSet* GhostAttributeSet = ASC->GetSet<UCT_Ghost_AttributeSet>();
+		
 		if (GhostAttributeSet && !bBoundDelegate)
 		{
-			ASC->GetGameplayAttributeValueChangeDelegate(GhostAttributeSet->GetGhostManaAttribute())
-									  .AddUObject(this, &UCT_AbilityGhostComponent::GhostManaDelegate);
-
+			ASC->GetGameplayAttributeValueChangeDelegate(GhostAttributeSet->GetGhostManaAttribute()).AddUObject(this, &UCT_AbilityGhostComponent::GhostManaDelegate);
+			ASC->GetGameplayAttributeValueChangeDelegate(GhostAttributeSet->GetGhostHealthAttribute()).AddUObject(this, &UCT_AbilityGhostComponent::GhostHealthDelegate);
 			bBoundDelegate = true;
 		}
 	}
@@ -31,7 +31,12 @@ void UCT_AbilityGhostComponent::BeginPlay()
 
 void UCT_AbilityGhostComponent::GhostManaDelegate(const FOnAttributeChangeData& Data)
 {
-	OnManaChange.Broadcast(Data.NewValue, Data.OldValue);
+	OnGhostManaChange.Broadcast(Data.NewValue, Data.OldValue);
+}
+
+void UCT_AbilityGhostComponent::GhostHealthDelegate(const FOnAttributeChangeData& Data)
+{
+	OnGhostHealthChange.Broadcast(Data.NewValue, Data.OldValue);
 }
 
 

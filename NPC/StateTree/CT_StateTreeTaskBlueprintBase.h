@@ -6,9 +6,7 @@
 #include "Blueprint/StateTreeTaskBlueprintBase.h"
 #include "CT_StateTreeTaskBlueprintBase.generated.h"
 
-/**
- * 
- */
+
 UCLASS()
 class CAPTAINTOAD_API UCT_StateTreeTaskBlueprintBase : public UStateTreeTaskBlueprintBase
 {

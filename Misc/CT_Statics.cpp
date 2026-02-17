@@ -44,3 +44,18 @@ FVector UCT_Statics::MapWorldLocationBetweenVolumes(const FVector& ActorLocation
 	}
 	return FVector::ZeroVector;
 }
+
+float UCT_Statics::CalculateVolumeBottomEdge(ACT_VolumeBase* Volume, float BufferPercentage)
+{
+	if (Volume == nullptr)
+	{
+		return 0.0f;
+	}
+
+	if (BufferPercentage > 1.0f)
+	{
+		BufferPercentage = BufferPercentage / 100.0f;
+	}
+
+	return (Volume->GetActorLocation().Z - Volume->BoxComponent->GetUnscaledBoxExtent().Z) + (Volume->BoxComponent->GetUnscaledBoxExtent().Z * BufferPercentage);
+}
