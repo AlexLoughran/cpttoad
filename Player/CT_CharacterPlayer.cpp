@@ -15,12 +15,15 @@
 #include "CaptainToad/Character/CT_CharacterMovementComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "CaptainToad/GameLogic/Subsystems/CT_GASAttributeSyncSubsystem.h"
+#include "Perception/AIPerceptionStimuliSourceComponent.h"
 
 
 ACT_CharacterPlayer::ACT_CharacterPlayer(const class FObjectInitializer& ObjectInitializer) :
 	Super(ObjectInitializer.SetDefaultSubobjectClass<UCT_CharacterMovementComponent>(ACharacter::CharacterMovementComponentName))
 {
 	AbilitySystemHelper = CreateDefaultSubobject<UCT_AbilitySystemHelperComponent>(TEXT("AbilitySystemHelper"));
+	StimuliSource = CreateDefaultSubobject<UAIPerceptionStimuliSourceComponent>(TEXT("StimuliSource"));
 	
 	GetCapsuleComponent()->InitCapsuleSize(13.0f, 35.0f);
 
@@ -46,7 +49,6 @@ void ACT_CharacterPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInput
 		EnhancedInputComponent->BindAction(GhostAction, ETriggerEvent::Ongoing, this, &ACT_CharacterPlayer::GhostSpellBegin);
 		EnhancedInputComponent->BindAction(GhostAction, ETriggerEvent::Completed, this, &ACT_CharacterPlayer::GhostSpellEnd);
 		EnhancedInputComponent->BindAction(TriggerCloseInteractablesAction, ETriggerEvent::Triggered, this, &ACT_CharacterPlayer::OpenDoor);
-		
 
 		InteractAbilityTag = FGameplayTag::RequestGameplayTag("Input.Player.Interact");
 		GhostSpellAbilityTag = FGameplayTag::RequestGameplayTag("Input.Player.GhostAction");
@@ -196,5 +198,12 @@ bool ACT_CharacterPlayer::InitiateAbilitySystemComponent()
 		}
 	}
 	return false;
+}
+
+void ACT_CharacterPlayer::BeginPlay()
+{
+	Super::BeginPlay();
+	auto* Subsystem = GetWorld()->GetGameInstance()->GetSubsystem<UCT_GASAttributeSyncSubsystem>();
+	Subsystem->RestoreAttributes(AbilitySystemComponent);
 }
 

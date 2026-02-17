@@ -6,6 +6,7 @@
 #include "CT_PlayerState.h"
 #include "CaptainToad/Abilities/CT_AbilitySystemInterface.h"
 #include "GameFramework/PlayerController.h"
+#include "GenericTeamAgentInterface.h"
 
 #include "CT_PlayerController.generated.h"
 
@@ -15,7 +16,7 @@ class UInputMappingContext;
 class UInputAction;
 
 UCLASS()
-class CAPTAINTOAD_API ACT_PlayerController : public APlayerController
+class CAPTAINTOAD_API ACT_PlayerController : public APlayerController, public IGenericTeamAgentInterface
 {
 	GENERATED_BODY()
 
@@ -24,11 +25,19 @@ public:
 	//Functions -----------------------------------------------------------------------------------------------///
 	ACT_PlayerController();
 
+	// Handle Team Affiliation
+	FGenericTeamId GetGenericTeamId() const override;
+
+	UFUNCTION(BlueprintCallable, Category = "Player Controller")
+	void SetGenericTeamID(int ID);
+	
 	UFUNCTION(BlueprintCallable,  Category = "Player Controller")
 	ACT_CharacterPlayer* GetCTCharacterPlayer() const;
 
 	UFUNCTION(BlueprintCallable,  Category = "Player Controller")
 	ACT_PlayerState* GetCTPlayerState() const;
+
+	
 	
 	//Properties ----------------------------------------------------------------------------------------------///
 
@@ -47,5 +56,6 @@ protected:
 
 	UPROPERTY()
 	TObjectPtr<ACT_CharacterPlayer> CharacterPlayer;
-	
+
+	FGenericTeamId TeamId;
 };

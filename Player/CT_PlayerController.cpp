@@ -8,10 +8,10 @@
 #include "CaptainToad/Objects/CT_PlayerCamera.h"
 
 
-
 ACT_PlayerController::ACT_PlayerController()
 {
 	bReplicates = true;
+	SetGenericTeamID(10);
 }
 
 void ACT_PlayerController::SetupInputComponent()
@@ -46,6 +46,16 @@ void ACT_PlayerController::OnPossess(APawn* PossessedPawn)
 			GEngine->AddOnScreenDebugMessage(INDEX_NONE, 60.0f, FColor::Red, TestMsg);
 		}
 	}
+}
+
+FGenericTeamId ACT_PlayerController::GetGenericTeamId() const
+{
+	return TeamId;
+}
+
+void ACT_PlayerController::SetGenericTeamID(int ID)
+{
+	TeamId = ID;
 }
 
 void ACT_PlayerController::ReactToCameraFinishingSetup(ACT_PlayerCamera* PlayerCamera)

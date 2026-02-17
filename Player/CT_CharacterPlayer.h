@@ -9,9 +9,10 @@
 
 #include "CT_CharacterPlayer.generated.h"
 
-class AInteractableBase;
+class ACT_InteractableBase;
 class ACT_PlayerCamera;
 class ACT_PlayerController;
+class UAIPerceptionStimuliSourceComponent;
 class UCameraComponent;
 class UCT_AbilitySystemComponent;
 class UCT_AbilitySystemHelperComponent;
@@ -32,6 +33,7 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	virtual void PossessedBy(AController* NewController) override;
 	virtual bool InitiateAbilitySystemComponent() override;
+	virtual void BeginPlay() override;
 	
 	void Rotate(const FInputActionValue& InputActionValue);
 	void Move(const FInputActionValue& InputActionValue);
@@ -56,6 +58,9 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AbilitySystem")
 	TObjectPtr<UCT_AbilitySystemHelperComponent> AbilitySystemHelper;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	TObjectPtr<UAIPerceptionStimuliSourceComponent> StimuliSource;
 	
 	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly)
 	TObjectPtr<UInputMappingContext> IMC_Player;
@@ -87,7 +92,7 @@ public:
 	FGameplayTag TriggerCloseInteractablesAbilityTag;
 
 	UPROPERTY(BlueprintReadOnly)
-	TArray<AInteractableBase*> Interactables;
+	TArray<ACT_InteractableBase*> Interactables;
 protected:
 
 	// Functions ------------------------------------------------------------------------------------------------------------------
